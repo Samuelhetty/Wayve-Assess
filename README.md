@@ -200,3 +200,8 @@ Controllers handle HTTP, services hold the rules, and repositories hold the SQL.
 - An unconfirmed transfer's key is lost if the page is closed or the session expires; the customer must check their history before sending again.
 - History uses offset pagination. Cursor pagination would scale better.
 - The Docker stack uses local-only default secrets and plain HTTP. Override them with `.env` (see `.env.example`).
+
+# 👩‍💻 Author
+
+**Henrietta Onoge**
+GitHub: [https://github.com/Samuelhetty](https://github.com/Samuelhetty)
