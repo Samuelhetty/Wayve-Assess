@@ -45,7 +45,12 @@ function History({ accounts }: { accounts: Account[] }) {
           <TransactionList items={data.data} />
           {data.pagination.totalPages > 1 && (
             <div className="pager">
-              <button type="button" className="secondary" disabled={page <= 1} onClick={() => goTo(account.id, page - 1)}>
+              <button
+                type="button"
+                className="secondary"
+                disabled={page <= 1}
+                onClick={() => goTo(account.id, page - 1)}
+              >
                 Previous
               </button>
               <span>

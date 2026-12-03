@@ -134,10 +134,7 @@ export const api = {
 
   transaction: (reference: string) => request<Transaction>(`/transfers/${encodeURIComponent(reference)}`),
 
-  transfer: (
-    body: { senderAccountId: string; recipientAccountId: string; amount: number },
-    idempotencyKey: string,
-  ) =>
+  transfer: (body: { senderAccountId: string; recipientAccountId: string; amount: number }, idempotencyKey: string) =>
     request<TransferResult>('/transfers', {
       method: 'POST',
       headers: { 'Idempotency-Key': idempotencyKey },

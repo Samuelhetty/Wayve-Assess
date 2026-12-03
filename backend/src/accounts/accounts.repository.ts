@@ -64,18 +64,15 @@ export class AccountsRepository {
 
   /** Returns false when funds are insufficient. The guard repeats the caller's check in SQL. */
   async debit(client: Queryable, accountId: string, amount: bigint): Promise<boolean> {
-    const result = await client.query(
-      'UPDATE accounts SET balance = balance - $1 WHERE id = $2 AND balance >= $1',
-      [amount, accountId],
-    );
+    const result = await client.query('UPDATE accounts SET balance = balance - $1 WHERE id = $2 AND balance >= $1', [
+      amount,
+      accountId,
+    ]);
     return result.rowCount === 1;
   }
 
   async credit(client: Queryable, accountId: string, amount: bigint): Promise<boolean> {
-    const result = await client.query('UPDATE accounts SET balance = balance + $1 WHERE id = $2', [
-      amount,
-      accountId,
-    ]);
+    const result = await client.query('UPDATE accounts SET balance = balance + $1 WHERE id = $2', [amount, accountId]);
     return result.rowCount === 1;
   }
 }

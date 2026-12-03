@@ -78,10 +78,9 @@ export class TransfersRepository {
   }
 
   async findByReference(client: Queryable, reference: string): Promise<Transaction | undefined> {
-    const { rows } = await client.query<Transaction>(
-      `SELECT ${COLUMNS} FROM transactions t WHERE t.reference = $1`,
-      [reference],
-    );
+    const { rows } = await client.query<Transaction>(`SELECT ${COLUMNS} FROM transactions t WHERE t.reference = $1`, [
+      reference,
+    ]);
     return rows[0];
   }
 

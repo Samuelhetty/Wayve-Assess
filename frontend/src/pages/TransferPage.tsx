@@ -165,8 +165,8 @@ function TransferFlow({ accounts, onDone }: { accounts: Account[]; onDone: () =>
       <section className="card" role="alert">
         <h1>We could not confirm this transfer</h1>
         <p>
-          No clear answer came back for {amount} to {draft.recipient.accountName}. Checking again is safe: you will
-          not be charged twice.
+          No clear answer came back for {amount} to {draft.recipient.accountName}. Checking again is safe: you will not
+          be charged twice.
         </p>
         <div className="actions">
           <button type="button" disabled={busy} onClick={() => confirm(draft)}>

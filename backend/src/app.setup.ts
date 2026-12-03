@@ -18,7 +18,9 @@ export function configureApp(app: NestExpressApplication): void {
       forbidNonWhitelisted: true,
       stopAtFirstError: true,
       exceptionFactory: (errors: ValidationError[]) =>
-        invalidRequest(errors.flatMap((error) => Object.values(error.constraints ?? {})).join('; ') || 'Invalid request'),
+        invalidRequest(
+          errors.flatMap((error) => Object.values(error.constraints ?? {})).join('; ') || 'Invalid request',
+        ),
     }),
   );
   app.enableShutdownHooks();

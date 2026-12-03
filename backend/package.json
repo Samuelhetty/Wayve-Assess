@@ -9,7 +9,11 @@
     "migrate": "npm run build && node dist/database/migrate.js",
     "seed": "npm run build && node dist/database/seed.js",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "test": "jest --runInBand"
+    "test": "jest --runInBand",
+    "lint": "eslint . --max-warnings 0",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write . --ignore-path ../.prettierignore",
+    "format:check": "prettier --check . --ignore-path ../.prettierignore"
   },
   "dependencies": {
     "@nestjs/common": "^11.1.0",

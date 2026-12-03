@@ -54,8 +54,7 @@ export async function createTestApp() {
     app,
     pool,
     url: await app.getUrl(),
-    reset: () =>
-      pool.query('TRUNCATE idempotency_keys, transactions, accounts, user_credentials, users CASCADE'),
+    reset: () => pool.query('TRUNCATE idempotency_keys, transactions, accounts, user_credentials, users CASCADE'),
     async account(balance: number, currency = 'NGN'): Promise<TestAccount> {
       const user = await pool.query("INSERT INTO users (name, email) VALUES ('Test User', $1) RETURNING id", [
         `${randomUUID()}@example.com`,

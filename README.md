@@ -69,6 +69,15 @@ To use another server, set `TEST_DATABASE_URL` (its user needs `CREATEDB` unless
 
 There are also tests for concurrency (overspending, deadlocks), authorization, login limits, pagination and exact money conversion.
 
+## Linting and formatting
+
+Run these in `backend` or `frontend`:
+
+```bash
+npm run lint           # ESLint; lint:fix applies fixes
+npm run format         # Prettier; format:check only reports
+```
+
 ## API
 
 Every endpoint except `POST /auth/login` and `GET /health` needs `Authorization: Bearer <token>`. Amounts are in major units: `20000` is NGN 20,000.00.

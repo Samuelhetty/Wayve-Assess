@@ -41,7 +41,9 @@ export class TransfersService {
     const command = this.toCommand(userId, dto, idempotencyKey);
     const { outcome, replayed } = await this.execute(command);
     const error =
-      outcome.status === 'FAILED' ? this.toError(outcome.reference, outcome.failureCode ?? 'TRANSFER_FAILED') : undefined;
+      outcome.status === 'FAILED'
+        ? this.toError(outcome.reference, outcome.failureCode ?? 'TRANSFER_FAILED')
+        : undefined;
     return { replayed, error, body: { success: true, reference: outcome.reference, status: outcome.status } };
   }
 

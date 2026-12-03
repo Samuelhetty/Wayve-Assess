@@ -84,7 +84,11 @@ describe('validation', () => {
   it('rejects malformed JSON, an empty body and an oversized body with structured errors', async () => {
     const raw = (body: string) =>
       request(t.url).post('/transfers').set('Authorization', `Bearer ${a.token}`).type('json').send(body);
-    for (const [body, status] of [['{', 400], ['', 400], [`{"x":"${'x'.repeat(20_000)}"}`, 413]] as const) {
+    for (const [body, status] of [
+      ['{', 400],
+      ['', 400],
+      [`{"x":"${'x'.repeat(20_000)}"}`, 413],
+    ] as const) {
       const res = await raw(body);
       expect(res.status).toBe(status);
       expect(res.body.error.code).toBe('INVALID_REQUEST');
@@ -289,8 +293,7 @@ describe('security', () => {
   });
 
   it('gives the same answer for unknown users and limits login attempts', async () => {
-    const login = () =>
-      request(t.url).post('/auth/login').send({ email: 'nobody@example.com', password: 'wrong' });
+    const login = () => request(t.url).post('/auth/login').send({ email: 'nobody@example.com', password: 'wrong' });
     for (let i = 0; i < 3; i++) expect((await login()).status).toBe(401);
     const limited = await login();
     expect(limited.status).toBe(429);
