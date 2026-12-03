@@ -1,0 +1,8 @@
+{
+  "password": "Password123!",
+  "customers": [
+    { "name": "Ada Obi", "email": "ada@example.com", "accounts": [{ "accountNumber": "2000000001", "currency": "NGN", "balance": 100000 }] },
+    { "name": "Bola Ade", "email": "bola@example.com", "accounts": [{ "accountNumber": "2000000002", "currency": "NGN", "balance": 50000 }] },
+    { "name": "Chidi Eze", "email": "chidi@example.com", "accounts": [{ "accountNumber": "2000000003", "currency": "USD", "balance": 1000 }] }
+  ]
+}
